@@ -5,6 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mohamed Aarif - Achievements | A Journey of Excellence</title>
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
     <link rel="icon" href="asserts/favicon/web/favicon.ico" type="image/x-icon">
     <link rel="apple-touch-icon" href="asserts/favicon/web/apple-touch-icon.png">
     <link rel="manifest" href="asserts/favicon/site.webmanifest">
@@ -375,6 +379,101 @@
                 }
             });
         });
+    </script>
+
+    <section id="fast-contact">
+        <div class="container">
+            <div class="fast-contact-header">
+                <h2 class="fast-contact-title">Quick Connect</h2>
+                <p class="fast-contact-subtitle">Say hello!</p>
+            </div>
+            <form id="fastContactForm" class="fast-contact-form">
+                <div class="form-group">
+                    <input type="text" id="fastName" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="fastMessage" placeholder="Your Message" required>
+                </div>
+                <button type="submit" class="fast-send-btn" id="fastSubmitBtn">
+                    <span>Send Now</span>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section id="animation-footer">
+        <div class="visme_d" data-title="Business Contact Form" data-url="q74mrrqw-business-contact-form"
+            data-domain="forms" data-min-height="400px" data-form-id="157754"></div>
+        <script src="https://static-bundles.visme.co/forms/vismeforms-embed.js"></script>
+    </section>
+
+    <script>
+        // --- FIREBASE CONFIGURATION ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyAJco78wnwXIuvEHlVQEprZuA1BpkEykkg",
+            authDomain: "my-portfolio-d1b18.firebaseapp.com",
+            projectId: "my-portfolio-d1b18",
+            storageBucket: "my-portfolio-d1b18.firebasestorage.app",
+            messagingSenderId: "1082170997296",
+            appId: "1:1082170997296:web:04b7efa6da70168f610bf5",
+            measurementId: "G-RNRTHVFTNX"
+        };
+
+        // Initialize Firebase
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // Fast Contact Form Submission
+        const fastContactForm = document.getElementById('fastContactForm');
+        if (fastContactForm) {
+            fastContactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const submitBtn = document.getElementById('fastSubmitBtn');
+                const originalBtnText = submitBtn.innerHTML;
+
+                // Get form data
+                const name = document.getElementById('fastName').value;
+                const message = document.getElementById('fastMessage').value;
+
+                try {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<span>Sending...</span>';
+
+                    // Save to Firestore
+                    await db.collection('contact_footer').add({
+                        name: name,
+                        message: message,
+                        timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                        source: 'fast_footer'
+                    });
+
+                    // Success state
+                    submitBtn.innerHTML = '<span>Sent!</span>';
+                    submitBtn.style.background = '#2ecc71';
+                    fastContactForm.reset();
+
+                    setTimeout(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalBtnText;
+                        submitBtn.style.background = '';
+                    }, 3000);
+
+                } catch (error) {
+                    console.error('Error submitting form:', error);
+                    submitBtn.innerHTML = '<span>Error!</span>';
+                    submitBtn.style.background = '#e74c3c';
+
+                    setTimeout(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalBtnText;
+                        submitBtn.style.background = '';
+                    }, 3000);
+                }
+            });
+        }
     </script>
 </body>
 

@@ -2620,3 +2620,108 @@ section {
         padding: 1rem 0.5rem;
     }
 }
+
+/* Fast Contact Section */
+#fast-contact {
+    background: #0d0d0d;
+    padding: 4rem 0;
+    border-top: 1px solid rgba(212, 175, 55, 0.1);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    position: relative;
+    z-index: 10;
+}
+
+.fast-contact-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.fast-contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.fast-contact-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.fast-contact-form {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.fast-contact-form .form-group {
+    flex: 1;
+}
+
+.fast-contact-form input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 4px;
+    padding: 1.2rem 1.5rem;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.fast-contact-form input:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+}
+
+.fast-send-btn {
+    background: var(--accent-gold);
+    color: #000;
+    border: none;
+    padding: 1.2rem 2.5rem;
+    border-radius: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.fast-send-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+}
+
+.fast-send-btn:active {
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .fast-contact-form {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 0 1rem;
+    }
+
+    .fast-contact-form .form-group {
+        width: 100%;
+    }
+
+    .fast-send-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
