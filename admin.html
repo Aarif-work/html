@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Private Project Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <div id="app"></div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+    <script>
+        // SHA-256 hash of your passcode ("Aarif@1629") and security answer ("1629")
+        const PASSCODE_HASH = "9a5b5afd6df1502da68b344029f68b96ca9ae18eaa86ebffe1e1e79e07ef71fc";
+        const SECURITY_ANSWER_HASH = "d4a66133ca14d9c93ec5ab56bb5afe8193341db5f804e6a4d254dbbc1ba8dddf";
+        const SESSION_KEY = "portfolio_admin_unlocked";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAJco78wnwXIuvEHlVQEprZuA1BpkEykkg",
+            authDomain: "my-portfolio-d1b18.firebaseapp.com",
+            projectId: "my-portfolio-d1b18",
+            storageBucket: "my-portfolio-d1b18.firebasestorage.app",
+            messagingSenderId: "1082170997296",
+            appId: "1:1082170997296:web:04b7efa6da70168f610bf5",
+            measurementId: "G-RNRTHVFTNX"
+        };
+
+        let db = null;
+        let cachedProjects = [];
+        let editingDocId = null;
+
+        async function sha256(text) {
+            const data = new TextEncoder().encode(text);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            return [...new Uint8Array(hashBuffer)]
+                .map(b => b.toString(16).padStart(2, '0'))
+                .join('');
+        }
+
+        function slugify(text) {
+            return text
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+        }
+
+        function renderGate() {
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <div class="gate-card">
+                    <h1>Private Access</h1>
+                    <p class="subtitle">Enter your passcode and security answer to continue.</p>
+                    <form id="gateForm">
+                        <div class="form-group">
+                            <label for="passcodeInput">Passcode</label>
+                            <input type="password" id="passcodeInput" placeholder="Enter passcode" autocomplete="current-password" required autofocus>
+                        </div>
+                        <div class="form-group">
+                            <label for="securityInput">Security Question: What is your lucky number?</label>
+                            <input type="text" id="securityInput" placeholder="Your answer" autocomplete="off" required>
+                        </div>
+                        <button type="submit" class="btn btn-full">Unlock</button>
+                        <div id="gateStatus" class="status-msg"></div>
+                    </form>
+                </div>
+            `;
+
+            document.getElementById('gateForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const passInput = document.getElementById('passcodeInput').value;
+                const secInput = document.getElementById('securityInput').value.trim().toLowerCase();
+                const status = document.getElementById('gateStatus');
+
+                const [passHash, secHash] = await Promise.all([
+                    sha256(passInput),
+                    sha256(secInput)
+                ]);
+
+                if (passHash === PASSCODE_HASH && secHash === SECURITY_ANSWER_HASH) {
+                    sessionStorage.setItem(SESSION_KEY, '1');
+                    renderAdmin();
+                } else {
+                    status.className = 'status-msg error';
+                    status.textContent = 'Incorrect passcode or security answer.';
+                }
+            });
+        }
+
+        function resetFormState() {
+            editingDocId = null;
+            document.getElementById('projectForm').reset();
+            document.getElementById('projectId').disabled = false;
+            document.getElementById('formHeading').textContent = 'Add New Project';
+            document.getElementById('submitBtn').textContent = 'Save Project';
+            document.getElementById('cancelEditBtn').style.display = 'none';
+        }
+
+        async function loadProjects() {
+            const listEl = document.getElementById('projectList');
+            listEl.innerHTML = '<p class="subtitle" style="margin:0;">Loading projects...</p>';
+
+            try {
+                const snap = await db.collection('projects').get();
+                cachedProjects = snap.docs.map((doc, idx) => ({
+                    id: doc.id,
+                    ...doc.data(),
+                    _fallbackOrder: idx + 1
+                }));
+
+                cachedProjects.sort((a, b) => {
+                    const orderA = typeof a.order === 'number' ? a.order : a._fallbackOrder;
+                    const orderB = typeof b.order === 'number' ? b.order : b._fallbackOrder;
+                    return orderA - orderB;
+                });
+
+                renderProjectList();
+            } catch (err) {
+                console.error(err);
+                listEl.innerHTML = `<div class="status-msg error" style="display:block;">Failed to load projects: ${err.message}</div>`;
+            }
+        }
+
+        function renderProjectList() {
+            const listEl = document.getElementById('projectList');
+            if (cachedProjects.length === 0) {
+                listEl.innerHTML = '<p class="subtitle" style="margin:0;">No projects found in Firestore yet.</p>';
+                return;
+            }
+
+            listEl.innerHTML = cachedProjects.map((p, index) => {
+                const title = p.projecttitle || p.title || 'Untitled';
+                const pos = typeof p.order === 'number' ? p.order : index + 1;
+                const imgHtml = p.mainimageurl
+                    ? `<img src="${p.mainimageurl}" alt="${title}" class="project-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><span class="project-thumb-fallback" style="display:none;">No Img</span>`
+                    : `<span class="project-thumb-fallback">No Img</span>`;
+                return `
+                    <div class="project-item">
+                        <div class="project-info">
+                            <span class="pos-badge">#${pos}</span>
+                            <div class="project-thumb-wrap">${imgHtml}</div>
+                            <div>
+                                <div class="project-title-text">${title}</div>
+                                <div class="project-meta">${p.category || 'Uncategorized'} • ID: <code>${p.id}</code></div>
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn-icon" onclick="moveProject(${index}, -1)" ${index === 0 ? 'disabled' : ''} title="Move Up">↑</button>
+                            <button class="btn-icon" onclick="moveProject(${index}, 1)" ${index === cachedProjects.length - 1 ? 'disabled' : ''} title="Move Down">↓</button>
+                            <a href="project-details.html?id=${encodeURIComponent(p.id)}" target="_blank" class="btn btn-secondary" style="text-decoration:none;">View</a>
+                            <button class="btn btn-secondary" onclick="startEdit('${p.id}')">Edit</button>
+                            <button class="btn btn-danger" onclick="deleteProject('${p.id}')">Delete</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.startEdit = function (docId) {
+            const project = cachedProjects.find(p => p.id === docId);
+            if (!project) return;
+
+            editingDocId = docId;
+            document.getElementById('formHeading').textContent = `Editing: ${project.projecttitle || project.title || docId}`;
+            document.getElementById('projecttitle').value = project.projecttitle || project.title || '';
+            document.getElementById('projectId').value = docId;
+            document.getElementById('projectId').disabled = true;
+            document.getElementById('order').value = typeof project.order === 'number' ? project.order : '';
+            document.getElementById('category').value = project.category || '';
+            document.getElementById('techstack').value = Array.isArray(project.techstack) ? project.techstack.join(', ') : (project.techstack || '');
+            document.getElementById('description').value = project.description || '';
+            document.getElementById('mainimageurl').value = project.mainimageurl || '';
+            document.getElementById('link').value = project.link || '';
+            document.getElementById('moreimages').value = Array.isArray(project.moreimages) ? project.moreimages.join(', ') : (project.moreimages || '');
+
+            document.getElementById('submitBtn').textContent = 'Update Project';
+            document.getElementById('cancelEditBtn').style.display = 'inline-block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.deleteProject = async function (docId) {
+            if (!confirm(`Delete project "${docId}"? This cannot be undone.`)) return;
+            try {
+                await db.collection('projects').doc(docId).delete();
+                if (editingDocId === docId) resetFormState();
+                await loadProjects();
+            } catch (err) {
+                alert('Error deleting project: ' + err.message);
+            }
+        };
+
+        window.moveProject = async function (index, direction) {
+            const targetIndex = index + direction;
+            if (targetIndex < 0 || targetIndex >= cachedProjects.length) return;
+
+            const current = cachedProjects[index];
+            const swapWith = cachedProjects[targetIndex];
+
+            const currentOrder = typeof current.order === 'number' ? current.order : index + 1;
+            const swapOrder = typeof swapWith.order === 'number' ? swapWith.order : targetIndex + 1;
+
+            try {
+                const batch = db.batch();
+                batch.update(db.collection('projects').doc(current.id), { order: swapOrder });
+                batch.update(db.collection('projects').doc(swapWith.id), { order: currentOrder });
+                await batch.commit();
+                await loadProjects();
+            } catch (err) {
+                alert('Error reordering projects: ' + err.message);
+            }
+        };
+
+        function renderAdmin() {
+            if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+            db = firebase.firestore();
+
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <div class="admin-card">
+                    <div class="header-row">
+                        <div>
+                            <h1 id="formHeading">Add New Project</h1>
+                            <p class="subtitle" style="margin-bottom:0;">Full CRUD & Reorder for Firestore (<code>projects</code> collection)</p>
+                        </div>
+                        <button id="lockBtn" class="btn btn-secondary">Lock</button>
+                    </div>
+
+                    <form id="projectForm">
+                        <div class="grid-3">
+                            <div class="form-group">
+                                <label for="projecttitle">Project Title *</label>
+                                <input type="text" id="projecttitle" placeholder="e.g. AI Gmail Automation" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="projectId">Project ID (optional slug)</label>
+                                <input type="text" id="projectId" placeholder="auto-generated if empty">
+                            </div>
+                            <div class="form-group">
+                                <label for="order">Position</label>
+                                <input type="number" id="order" placeholder="auto" min="1">
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="category">Category *</label>
+                                <input type="text" id="category" placeholder="e.g. AI SYSTEM" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="techstack">Tech Stack (comma-separated) *</label>
+                                <input type="text" id="techstack" placeholder="Python, n8n, OpenAI" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description *</label>
+                            <textarea id="description" placeholder="Describe the challenge, innovation, and workflow..." required></textarea>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="mainimageurl">Main Image URL or Path *</label>
+                                <input type="text" id="mainimageurl" placeholder="asserts/images/project.jpg or https://..." required>
+                                <div id="mainImagePreview" class="preview-box"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="link">Live Product Link (optional)</label>
+                                <input type="url" id="link" placeholder="https://...">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="moreimages">Gallery Images (optional, comma-separated URLs/paths)</label>
+                            <input type="text" id="moreimages" placeholder="asserts/images/1.jpg, asserts/images/2.jpg">
+                            <div id="galleryPreview" class="preview-box"></div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="submitBtn" class="btn">Save Project</button>
+                            <button type="button" id="cancelEditBtn" class="btn btn-secondary" style="display:none;">Cancel Edit</button>
+                        </div>
+                        <div id="formStatus" class="status-msg"></div>
+                    </form>
+
+                    <h2>Manage Projects</h2>
+                    <div id="projectList" class="project-list"></div>
+                </div>
+            `;
+
+            document.getElementById('lockBtn').addEventListener('click', () => {
+                sessionStorage.removeItem(SESSION_KEY);
+                renderGate();
+            });
+
+            document.getElementById('cancelEditBtn').addEventListener('click', resetFormState);
+
+            function updateImagePreviews() {
+                const mainUrl = document.getElementById('mainimageurl').value.trim();
+                const mainBox = document.getElementById('mainImagePreview');
+                mainBox.innerHTML = mainUrl
+                    ? `<img src="${mainUrl}" alt="Main preview" class="preview-thumb" onerror="this.style.display='none'">`
+                    : '';
+
+                const galleryRaw = document.getElementById('moreimages').value.trim();
+                const galleryBox = document.getElementById('galleryPreview');
+                const urls = galleryRaw ? galleryRaw.split(',').map(u => u.trim()).filter(Boolean) : [];
+                galleryBox.innerHTML = urls
+                    .map(u => `<img src="${u}" alt="Gallery preview" class="preview-thumb" onerror="this.style.display='none'">`)
+                    .join('');
+            }
+
+            document.getElementById('mainimageurl').addEventListener('input', updateImagePreviews);
+            document.getElementById('moreimages').addEventListener('input', updateImagePreviews);
+
+            document.getElementById('projectForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const submitBtn = document.getElementById('submitBtn');
+                const status = document.getElementById('formStatus');
+
+                const title = document.getElementById('projecttitle').value.trim();
+                const rawId = document.getElementById('projectId').value.trim();
+                const docId = editingDocId || (rawId ? slugify(rawId) : slugify(title));
+
+                if (!docId) {
+                    status.className = 'status-msg error';
+                    status.textContent = 'Please provide a valid title or project ID.';
+                    return;
+                }
+
+                const orderInput = document.getElementById('order').value.trim();
+                const orderValue = orderInput ? parseInt(orderInput, 10) : (cachedProjects.length + 1);
+
+                const payload = {
+                    projecttitle: title,
+                    category: document.getElementById('category').value.trim(),
+                    techstack: document.getElementById('techstack').value.trim(),
+                    description: document.getElementById('description').value.trim(),
+                    mainimageurl: document.getElementById('mainimageurl').value.trim(),
+                    link: document.getElementById('link').value.trim(),
+                    moreimages: document.getElementById('moreimages').value.trim(),
+                    order: orderValue,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+
+                try {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = editingDocId ? 'Updating...' : 'Saving...';
+                    status.className = 'status-msg';
+
+                    await db.collection('projects').doc(docId).set(payload, { merge: true });
+
+                    status.className = 'status-msg success';
+                    status.innerHTML = `${editingDocId ? 'Updated' : 'Saved'}! Preview: <a href="project-details.html?id=${encodeURIComponent(docId)}" target="_blank">project-details.html?id=${docId}</a>`;
+                    resetFormState();
+                    await loadProjects();
+                } catch (err) {
+                    console.error(err);
+                    status.className = 'status-msg error';
+                    status.textContent = 'Error saving project: ' + (err.message || 'Check Firestore rules.');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = editingDocId ? 'Update Project' : 'Save Project';
+                }
+            });
+
+            loadProjects();
+        }
+
+        if (sessionStorage.getItem(SESSION_KEY) === '1') {
+            renderAdmin();
+        } else {
+            renderGate();
+        }
+    </script>
+</body>
+
+</html>
