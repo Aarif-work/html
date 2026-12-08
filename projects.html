@@ -294,8 +294,7 @@
         }
 
         .skill-card-icon::after {
-            content: '⬥';
-            /* Placeholder icon symbol */
+            content: '';
         }
 
         /* Gold corner accent on hover */
@@ -389,7 +388,7 @@
         }
 
         /* ================================================
-           MOBILE MEDIA QUERIES — Full Page Coverage
+           MOBILE MEDIA QUERIES Ã¢â‚¬â€ Full Page Coverage
         ================================================ */
 
         /* --- TABLET (max 768px) --- */
@@ -458,7 +457,7 @@
             }
 
             .news-cutting {
-                /* Disable clip-path on mobile — looks jagged/broken on small widths */
+                /* Disable clip-path on mobile Ã¢â‚¬â€ looks jagged/broken on small widths */
                 clip-path: none;
                 border-radius: 8px;
                 padding: 2rem;
@@ -593,7 +592,7 @@
                 letter-spacing: -1px;
             }
 
-            /* Filter — allow horizontal scroll on very small screens */
+            /* Filter Ã¢â‚¬â€ allow horizontal scroll on very small screens */
             .filter-container {
                 flex-wrap: nowrap;
                 overflow-x: auto;
@@ -646,7 +645,7 @@
                 padding: 1rem 0.5rem;
             }
 
-            /* Projects grid — zero padding so cards aren't cut off */
+            /* Projects grid Ã¢â‚¬â€ zero padding so cards aren't cut off */
             .news-grid {
                 padding: 0 0.6rem;
                 gap: 1.2rem;
@@ -665,7 +664,7 @@
                 letter-spacing: 0;
             }
 
-            /* Modal — true full bleed */
+            /* Modal Ã¢â‚¬â€ true full bleed */
             .modal-hero {
                 height: 170px;
             }
@@ -1215,6 +1214,7 @@
                 <li><a href="achievements.html">Achievements</a></li>
                 <li><a href="mentors.html">Mentors</a></li>
                 <li><a href="index.html#contact">Reach Out</a></li>
+                <li><a href="asserts/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
             </ul>
         </nav>
     </header>
@@ -1333,124 +1333,142 @@
             <h2>Programming Languages</h2>
             <div class="skill-box-grid" id="languagesGrid">
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
+                            alt="HTML" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>HTML</h3>
-                    <p>Advanced</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
+                            alt="CSS" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>CSS</h3>
-                    <p>Intermediate</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+                            alt="JavaScript" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>JavaScript</h3>
-                    <p>Intermediate</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+                            alt="Python" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>Python</h3>
-                    <p>Intermediate</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="C"
+                            style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>C</h3>
-                    <p>Intermediate</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg"
+                            alt="C++" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>C++</h3>
-                    <p>Intermediate</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
+                            alt="Java" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>Java</h3>
-                    <p>Intermediate</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg"
+                            alt="Dart" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>Dart</h3>
-                    <p>Intermediate</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg"
+                            alt="PHP" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>PHP</h3>
-                    <p>Learning</p>
                 </div>
             </div>
-            <div class="pagination-dots" data-row="0"></div>
 
             <!-- WEB & APP DEVELOPMENT (FRONTEND & BACKEND) -->
             <h2>Web & App Development</h2>
             <div class="skill-box-grid" id="webGrid">
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
+                            alt="React JS" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>React JS</h3>
-                    <p>Intermediate</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg"
+                            alt="Flutter" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>Flutter</h3>
-                    <p>Intermediate</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg"
+                            alt="FastAPI" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>FastAPI</h3>
-                    <p>Intermediate</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg"
+                            alt="REST API" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>REST API</h3>
-                    <p>Intermediate</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg"
+                            alt="MySQL" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>MySQL</h3>
-                    <p>Intermediate</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg"
+                            alt="SQL" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>SQL</h3>
-                    <p>Intermediate</p>
                 </div>
             </div>
-            <div class="pagination-dots" data-row="1"></div>
 
             <!-- TOOLS -->
             <h2>Tools & Technologies</h2>
             <div class="skill-box-grid" id="toolsGrid">
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg"
+                            alt="Figma" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>Figma</h3>
-                    <p>Intermediate</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/canva/canva-original.svg"
+                            alt="Canva" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>Canva</h3>
-                    <p>Intermediate</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/godot/godot-original.svg"
+                            alt="Godot Engine" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>Godot Engine</h3>
-                    <p>Beginner</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
+                            alt="Git & GitHub" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>Git & GitHub</h3>
-                    <p>Intermediate</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/thealgorithms/thealgorithms-original.svg"
+                            alt="Data Structures" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>Data Structures</h3>
-                    <p>Intermediate</p>
                 </div>
                 <div class="skill-box-card">
-                    <div class="skill-card-icon"></div>
+                    <div class="skill-card-icon" style="border:none; background:transparent;"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/opencv/opencv-original.svg"
+                            alt="Computer Vision" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>Computer Vision</h3>
-                    <p>Intermediate</p>
                 </div>
             </div>
-            <div class="pagination-dots" data-row="2"></div>
         </section>
 
         <!-- Project Showcase Section - Newspaper Style -->
@@ -1554,10 +1572,10 @@
                 category: "COMPUTER VISION",
                 description: `A real-time Tetris game controlled entirely using hand gestures. Uses webcam-based hand tracking and gesture recognition to replace keyboard and mouse input.
                 
-🔹 Hand landmarks detected live
-🔹 Gesture recognition logic
-🔹 Real-time game interaction
-🔹 Smooth UI overlay with camera feed`,
+Ã°Å¸â€Â¹ Hand landmarks detected live
+Ã°Å¸â€Â¹ Gesture recognition logic
+Ã°Å¸â€Â¹ Real-time game interaction
+Ã°Å¸â€Â¹ Smooth UI overlay with camera feed`,
                 image: "asserts/images/projects/hand traking/1.png",
                 gallery: [
 
@@ -1571,9 +1589,9 @@
                 title: "AI Gmail Automation (n8n)",
                 tag: "AUTOMATION",
                 category: "AI SYSTEM",
-                description: `Successfully created a workflow where an AI agent can read a message, extract details, and automatically send an email through Gmail — fully automated and running smoothly.
+                description: `Successfully created a workflow where an AI agent can read a message, extract details, and automatically send an email through Gmail Ã¢â‚¬â€ fully automated and running smoothly.
                 
-𝐇𝐨𝐰 𝐭𝐡𝐞 𝐰𝐨𝐫𝐤𝐟𝐥𝐨𝐰 𝐰𝐨𝐫𝐤𝐬:
+Ã°ÂÂâ€¡Ã°ÂÂÂ¨Ã°ÂÂÂ° Ã°ÂÂÂ­Ã°ÂÂÂ¡Ã°ÂÂÅ¾ Ã°ÂÂÂ°Ã°ÂÂÂ¨Ã°ÂÂÂ«Ã°ÂÂÂ¤Ã°ÂÂÅ¸Ã°ÂÂÂ¥Ã°ÂÂÂ¨Ã°ÂÂÂ° Ã°ÂÂÂ°Ã°ÂÂÂ¨Ã°ÂÂÂ«Ã°ÂÂÂ¤Ã°ÂÂÂ¬:
 1. Natural text is sent to the AI Agent
 2. AI detects: recipient, subject, body
 3. n8n triggers the Gmail SendEmail node
@@ -1610,12 +1628,12 @@
                 description: `Building a YouTube Shorts Automation Platform with AI to simplify and automate the entire content creation workflow in one place.
 
 Planned Features:
-• AI-powered video idea discovery
-• Satisfying Shorts video creation and preparation
-• AI-generated titles, descriptions, tags, and hashtags
-• Music and sound-effect selection
-• YouTube upload and scheduling workflow
-• Content library, publishing dashboard, and analytics`,
+Ã¢â‚¬Â¢ AI-powered video idea discovery
+Ã¢â‚¬Â¢ Satisfying Shorts video creation and preparation
+Ã¢â‚¬Â¢ AI-generated titles, descriptions, tags, and hashtags
+Ã¢â‚¬Â¢ Music and sound-effect selection
+Ã¢â‚¬Â¢ YouTube upload and scheduling workflow
+Ã¢â‚¬Â¢ Content library, publishing dashboard, and analytics`,
                 image: "https://media.licdn.com/dms/image/v2/D5622AQFtNYEqrBBmrw/feedshare-shrink_800/B56aGH2SeGHoAg-/0/1793280518331?e=1798070400&v=beta&t=ljNpZ1rCyl4zZvrkAqO8yl8RUJsE7jnCjRZfmZzSsr0",
                 gallery: [
                     "https://media.licdn.com/dms/image/v2/D5622AQEqUEkr7dkmgg/feedshare-shrink_160/B56aGH2SeQIQAs-/0/1793280518298?e=1798070400&v=beta&t=w4YeVPEV0xZOob75gGLX7T2XB1mznobJw9jOP_8IYJA",
@@ -1641,7 +1659,7 @@ Planned Features:
                 title: "Instagram Feed Cleanup Side Panel",
                 tag: "AUTOMATION",
                 category: "CHROME EXTENSION",
-                description: `A lightweight, safe Chrome Manifest V3 Side Panel assistant that automates cleaning inactive Instagram accounts step-by-step with humanized jitter timing (3s–6s), modal & scroll detection, stateful controls (batch limits 0–1000), and real-time telemetry logs.`,
+                description: `A lightweight, safe Chrome Manifest V3 Side Panel assistant that automates cleaning inactive Instagram accounts step-by-step with humanized jitter timing (3sÃ¢â‚¬â€œ6s), modal & scroll detection, stateful controls (batch limits 0Ã¢â‚¬â€œ1000), and real-time telemetry logs.`,
                 image: "https://media.licdn.com/dms/image/v2/D5605AQHy3h8KcpbKhQ/videocover-low/B56aFYlLtCIUBI-/0/1792487506239?e=1797267600&v=beta&t=ptmDyrOlik_rjRQevdHSkAz25_ir8ZLOXov5t4aE9Hg",
                 gallery: [],
                 link: "#",
@@ -1682,12 +1700,12 @@ Planned Features:
                 tag: "MOBILE APP",
                 category: "FINTECH",
                 description: `Managing money is not always easy. "My Wealth" helps users:
-• Track Total Wealth in one place
-• Record Income & Expenses
-• Monitor Monthly Spending
-• Track Gold and Savings Goals
+Ã¢â‚¬Â¢ Track Total Wealth in one place
+Ã¢â‚¬Â¢ Record Income & Expenses
+Ã¢â‚¬Â¢ Monitor Monthly Spending
+Ã¢â‚¬Â¢ Track Gold and Savings Goals
 
-𝐊𝐞𝐲 𝐅𝐞𝐚𝐭𝐮𝐫𝐞 – “𝐇𝐞𝐥𝐩 & 𝐒𝐚𝐯𝐞”
+Ã°ÂÂÅ Ã°ÂÂÅ¾Ã°ÂÂÂ² Ã°ÂÂâ€¦Ã°ÂÂÅ¾Ã°ÂÂÅ¡Ã°ÂÂÂ­Ã°ÂÂÂ®Ã°ÂÂÂ«Ã°ÂÂÅ¾ Ã¢â‚¬â€œ Ã¢â‚¬Å“Ã°ÂÂâ€¡Ã°ÂÂÅ¾Ã°ÂÂÂ¥Ã°ÂÂÂ© & Ã°ÂÂâ€™Ã°ÂÂÅ¡Ã°ÂÂÂ¯Ã°ÂÂÅ¾Ã¢â‚¬Â
 Instead of spending money randomly, this feature turns that moment into a saving opportunity. The app shows small characters asking for help; choose to help them, and the money is added to your goals.`,
                 image: "asserts/images/projects/my wealth/1.png",
                 gallery: [
@@ -1706,13 +1724,13 @@ Instead of spending money randomly, this feature turns that moment into a saving
                 category: "MOBILE APP",
                 description: `A Suika-inspired merge puzzle game built with Flutter & Dart, featuring smooth physics and cross-platform support.
 
-🔹 Flame Engine + Flame Forge2D for real physics simulation
-🔹 Multiple themed content — Fruits & Planets modes
-🔹 Flame Audio for immersive in-game sound effects
-🔹 Firebase auth & Firestore for cloud data persistence
-🔹 Google Mobile Ads integration for monetization
-🔹 Shared Preferences for local data storage
-🔹 Cross-platform: iOS, Android, Linux, macOS & Windows
+Ã°Å¸â€Â¹ Flame Engine + Flame Forge2D for real physics simulation
+Ã°Å¸â€Â¹ Multiple themed content Ã¢â‚¬â€ Fruits & Planets modes
+Ã°Å¸â€Â¹ Flame Audio for immersive in-game sound effects
+Ã°Å¸â€Â¹ Firebase auth & Firestore for cloud data persistence
+Ã°Å¸â€Â¹ Google Mobile Ads integration for monetization
+Ã°Å¸â€Â¹ Shared Preferences for local data storage
+Ã°Å¸â€Â¹ Cross-platform: iOS, Android, Linux, macOS & Windows
 
 Demonstrates expertise in game development, physics engines, backend integration & mobile optimization.
 
@@ -1733,12 +1751,12 @@ Tech Stack: Flutter, Dart, Flame Engine, Firebase, Cloud Firestore`,
                 category: "AI SYSTEM",
                 description: `A comprehensive collection of AI-powered agentic systems and advanced LLM applications using Python.
 
-🔹 Prompt chaining for autonomous sequential decision-making
-🔹 Intelligent routing systems for optimal response generation
-🔹 Parallelization techniques for concurrent task processing
-🔹 Portfolio agent powered by Google Gemini 2.0 Flash + LangChain
-🔹 BeautifulSoup integration for contextual web scraping
-🔹 Production-ready error handling and multi-step reasoning
+Ã°Å¸â€Â¹ Prompt chaining for autonomous sequential decision-making
+Ã°Å¸â€Â¹ Intelligent routing systems for optimal response generation
+Ã°Å¸â€Â¹ Parallelization techniques for concurrent task processing
+Ã°Å¸â€Â¹ Portfolio agent powered by Google Gemini 2.0 Flash + LangChain
+Ã°Å¸â€Â¹ BeautifulSoup integration for contextual web scraping
+Ã°Å¸â€Â¹ Production-ready error handling and multi-step reasoning
 
 Features live optimization commits for CORS, async caching, and direct Google SDK integration.
 
@@ -1755,7 +1773,7 @@ Tech Stack: Python, Google Generative AI, LangChain, BeautifulSoup, Prompt Engin
                 title: "Portfolio SEO Growth",
                 tag: "PERSONAL BRAND",
                 category: "WEB PRESENCE",
-                description: `Building my digital presence with real effort and consistency. Just search my name on Google: “𝐦𝐨𝐡𝐚𝐦𝐞𝐝 𝐚𝐚𝐫𝐢𝐟 𝐚” or “𝐚𝐚𝐫𝐢𝐟 𝐝𝐞𝐯𝐞𝐥𝐨𝐩𝐞𝐫”. I’m holding the 1st link for "aarif developer".`,
+                description: `Building my digital presence with real effort and consistency. Just search my name on Google: Ã¢â‚¬Å“Ã°ÂÂÂ¦Ã°ÂÂÂ¨Ã°ÂÂÂ¡Ã°ÂÂÅ¡Ã°ÂÂÂ¦Ã°ÂÂÅ¾Ã°ÂÂÂ Ã°ÂÂÅ¡Ã°ÂÂÅ¡Ã°ÂÂÂ«Ã°ÂÂÂ¢Ã°ÂÂÅ¸ Ã°ÂÂÅ¡Ã¢â‚¬Â or Ã¢â‚¬Å“Ã°ÂÂÅ¡Ã°ÂÂÅ¡Ã°ÂÂÂ«Ã°ÂÂÂ¢Ã°ÂÂÅ¸ Ã°ÂÂÂÃ°ÂÂÅ¾Ã°ÂÂÂ¯Ã°ÂÂÅ¾Ã°ÂÂÂ¥Ã°ÂÂÂ¨Ã°ÂÂÂ©Ã°ÂÂÅ¾Ã°ÂÂÂ«Ã¢â‚¬Â. IÃ¢â‚¬â„¢m holding the 1st link for "aarif developer".`,
                 image: "https://media.licdn.com/dms/image/v2/D4E22AQEu3PY8q6-O7w/feedshare-shrink_800/B4EZq_8hFgKYAk-/0/1764156905990?e=1798070400&v=beta&t=jlNw0KFTPT5zhK8GDQgYN2Sl7bT1kPydN7J4M6zzeRA",
                 gallery: [
 
@@ -1771,12 +1789,12 @@ Tech Stack: Python, Google Generative AI, LangChain, BeautifulSoup, Prompt Engin
                 category: "AI SYSTEM",
                 description: `A sophisticated AI-powered chatbot built with Next.js 16 and TypeScript, leveraging Google's Generative AI API.
 
-🔹 Secure, high-performance conversational interactions
-🔹 Broad model support — Gemini 2.0 Flash to latest previews
-🔹 Modern tech stack: React 19, Tailwind CSS 4, React Markdown
-🔹 Advanced token counting and batch content generation
-🔹 Intelligent model routing and cached creations
-🔹 Thinking mode for complex reasoning tasks
+Ã°Å¸â€Â¹ Secure, high-performance conversational interactions
+Ã°Å¸â€Â¹ Broad model support Ã¢â‚¬â€ Gemini 2.0 Flash to latest previews
+Ã°Å¸â€Â¹ Modern tech stack: React 19, Tailwind CSS 4, React Markdown
+Ã°Å¸â€Â¹ Advanced token counting and batch content generation
+Ã°Å¸â€Â¹ Intelligent model routing and cached creations
+Ã°Å¸â€Â¹ Thinking mode for complex reasoning tasks
 
 Demonstrates production-ready development with TypeScript and ESLint.
 
@@ -1793,7 +1811,7 @@ Tech Stack: Next.js, React, TypeScript, Tailwind CSS, Google Generative AI, Reac
                 title: "Hope3 Homepage Design",
                 tag: "UI/UX DESIGN",
                 category: "FIGMA PROJECT",
-                description: `A fully manual homepage design created from a donor’s perspective. No AI. No templates. Focusing on storytelling, trust, and the 3E principle: Education, Empowerment, Entrepreneurship.`,
+                description: `A fully manual homepage design created from a donorÃ¢â‚¬â„¢s perspective. No AI. No templates. Focusing on storytelling, trust, and the 3E principle: Education, Empowerment, Entrepreneurship.`,
                 image: "https://media.licdn.com/dms/image/v2/D5622AQF97AaPdok-Ww/feedshare-shrink_800/B56Zqc0sSHHAAg-/0/1763567651926?e=1775692800&v=beta&t=zwXe0KXGUl_a6xbScRStj0E1uQ2q8tgNhTqpyL4U1P0",
                 gallery: [
 
@@ -1809,13 +1827,13 @@ Tech Stack: Next.js, React, TypeScript, Tailwind CSS, Google Generative AI, Reac
                 title: "Jothiswaran Portfolio",
                 tag: "WEB DEV",
                 category: "FREELANCE PROJECT",
-                description: `Built a modern, mobile-first portfolio website for my friend Jothiswaran — a Software and Web Developer.
+                description: `Built a modern, mobile-first portfolio website for my friend Jothiswaran Ã¢â‚¬â€ a Software and Web Developer.
 
-🔹 Glassmorphism design with smooth scroll-based animations
-🔹 Hero section with profile & tech skills badges (C++, Java, HTML)
-🔹 Educational timeline & experience section
-🔹 Quick-access contact buttons (WhatsApp & call shortcuts)
-🔹 Fully optimized for mobile screens
+Ã°Å¸â€Â¹ Glassmorphism design with smooth scroll-based animations
+Ã°Å¸â€Â¹ Hero section with profile & tech skills badges (C++, Java, HTML)
+Ã°Å¸â€Â¹ Educational timeline & experience section
+Ã°Å¸â€Â¹ Quick-access contact buttons (WhatsApp & call shortcuts)
+Ã°Å¸â€Â¹ Fully optimized for mobile screens
 
 Built with React, Tailwind CSS, Framer Motion & Vite for lightning-fast performance.
 
@@ -1868,12 +1886,12 @@ Repository: Aarif-work/Jothiswaran`,
                 category: "FULL STACK",
                 description: `A modern, full-stack todo list application with Google OAuth and a serverless backend.
 
-🔹 Secure Google OAuth authentication
-🔹 Responsive Material Design UI
-🔹 Serverless Node.js backend on Vercel
-🔹 Turso (SQLite) for cloud data persistence
-🔹 Multiple lists and real-time task management
-🔹 Built with vanilla HTML, CSS, and JS (zero framework bloat)
+Ã°Å¸â€Â¹ Secure Google OAuth authentication
+Ã°Å¸â€Â¹ Responsive Material Design UI
+Ã°Å¸â€Â¹ Serverless Node.js backend on Vercel
+Ã°Å¸â€Â¹ Turso (SQLite) for cloud data persistence
+Ã°Å¸â€Â¹ Multiple lists and real-time task management
+Ã°Å¸â€Â¹ Built with vanilla HTML, CSS, and JS (zero framework bloat)
 
 Demonstrates proficiency in authentication, RESTful API design, database management, and modern DevOps practices.
 
@@ -1931,8 +1949,8 @@ Tech Stack: HTML5, CSS3, Vanilla JavaScript, Node.js, Turso Database, Vercel, Go
                                 <div style="display:flex;align-items:center;gap:1rem">
                                     <span class="gallery-count">${gallery.length} image${gallery.length > 1 ? 's' : ''}</span>
                                     <div class="gallery-arrows">
-                                        <button class="gallery-arrow" id="galPrev">←</button>
-                                        <button class="gallery-arrow" id="galNext">→</button>
+                                        <button class="gallery-arrow" id="galPrev">Ã¢â€ Â</button>
+                                        <button class="gallery-arrow" id="galNext">Ã¢â€ â€™</button>
                                     </div>
                                 </div>
                             </div>
@@ -2015,7 +2033,7 @@ Tech Stack: HTML5, CSS3, Vanilla JavaScript, Node.js, Turso Database, Vercel, Go
                     <h3 class="news-headline">${title}</h3>
                     <div class="news-img-box"><img src="${mainImg}" alt="Project"></div>
                     <div class="news-content"><p>${project.description}</p></div>
-                    <span class="news-link">Open Record →</span>
+                    <span class="news-link">Open Record Ã¢â€ â€™</span>
                 `;
                 newsGrid.appendChild(article);
             });
@@ -2038,7 +2056,7 @@ Tech Stack: HTML5, CSS3, Vanilla JavaScript, Node.js, Turso Database, Vercel, Go
                 displayedCount += 9;
                 const projectCountBadge = document.getElementById('projectCountBadge');
                 if (projectCountBadge) {
-                    projectCountBadge.textContent = `${PROJECTS_DATA.length}+ Highlights • More in my archive`;
+                    projectCountBadge.textContent = `${PROJECTS_DATA.length}+ Highlights \u2022 More in my archive`;
                 }
                 renderProjects(PROJECTS_DATA);
             };
@@ -2088,7 +2106,7 @@ Tech Stack: HTML5, CSS3, Vanilla JavaScript, Node.js, Turso Database, Vercel, Go
         // Initial setup
         const projectCountBadge = document.getElementById('projectCountBadge');
         if (projectCountBadge) {
-            projectCountBadge.textContent = `${PROJECTS_DATA.length}+ List of projects`;
+            projectCountBadge.textContent = `${PROJECTS_DATA.length}+ Highlights \u2022 More in my archive`;
         }
         renderProjects(PROJECTS_DATA);
 
@@ -2100,6 +2118,12 @@ Tech Stack: HTML5, CSS3, Vanilla JavaScript, Node.js, Turso Database, Vercel, Go
         rows.forEach((grid, index) => {
             const cards = grid.querySelectorAll('.skill-box-card');
             const dotContainer = dotContainers[index];
+
+            function updateDotsVisibility() {
+                if (!dotContainer) return;
+                const needsScroll = grid.scrollWidth > grid.clientWidth + 2;
+                dotContainer.style.display = needsScroll ? 'flex' : 'none';
+            }
 
             // Setup
             cards.forEach((_, i) => {
@@ -2133,6 +2157,9 @@ Tech Stack: HTML5, CSS3, Vanilla JavaScript, Node.js, Turso Database, Vercel, Go
                     else dot.classList.remove('active');
                 });
             }, { passive: true });
+
+            updateDotsVisibility();
+            window.addEventListener('resize', updateDotsVisibility);
         });
 
         // --- FIREBASE CONFIGURATION ---

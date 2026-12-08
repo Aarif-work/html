@@ -619,8 +619,7 @@ section {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(0, 0, 0, 0.85), rgba(26, 26, 26, 0.9)),
-        url('asserts/images/premium_photo.avif') center/cover no-repeat;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.85), rgba(26, 26, 26, 0.9));
     z-index: 1;
 }
 
@@ -2724,4 +2723,42 @@ section {
         width: 100%;
         justify-content: center;
     }
+}
+
+/* Enhanced Resume CTA Button */
+.hero-cta-resume {
+    background: rgba(212, 175, 55, 0.1);
+    border-color: rgba(212, 175, 55, 0.55);
+    color: #d4af37;
+}
+
+.hero-cta-resume:hover {
+    background: #d4af37;
+    border-color: #d4af37;
+    color: #0a0a0a;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(212, 175, 55, 0.32);
+}
+
+.hero-cta-resume:hover svg {
+    stroke: #0a0a0a;
+}
+
+/* Achievements Section Dimmed Background */
+#achievements {
+    background: linear-gradient(rgba(10, 10, 10, 0.82), rgba(10, 10, 10, 0.88)),
+        url('asserts/Achievement/iit/IMG-20250809-WA0008.jpg') center/cover no-repeat;
+}
+
+/* Remove Contact / Location Section Background */
+#contact,
+.contact-info {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+#contact::before,
+#contact::after {
+    display: none !important;
+    background: none !important;
 }
