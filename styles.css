@@ -2762,3 +2762,95 @@ section {
     display: none !important;
     background: none !important;
 }
+
+/* Fanned Project Cards Deck on Home (#portfolio) */
+#portfolio {
+    position: relative;
+    overflow: hidden;
+}
+
+#portfolio .container {
+    position: relative;
+    z-index: 2;
+}
+
+.fanned-deck {
+    position: absolute;
+    left: 50%;
+    bottom: -210px;
+    transform: translateX(-50%);
+    width: 960px;
+    height: 490px;
+    z-index: 1;
+    pointer-events: auto;
+}
+
+.fanned-card {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 320px;
+    height: 420px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #111111;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+    transform-origin: bottom center;
+    opacity: 1;
+    display: block;
+}
+
+.fanned-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.45);
+}
+
+.fanned-card.fc-1 { transform: translateX(-50%) rotate(-56deg); z-index: 1; }
+.fanned-card.fc-2 { transform: translateX(-50%) rotate(-42deg); z-index: 2; }
+.fanned-card.fc-3 { transform: translateX(-50%) rotate(-28deg); z-index: 3; }
+.fanned-card.fc-4 { transform: translateX(-50%) rotate(-14deg); z-index: 4; }
+.fanned-card.fc-5 { transform: translateX(-50%) rotate(0deg); z-index: 5; }
+.fanned-card.fc-6 { transform: translateX(-50%) rotate(14deg); z-index: 6; }
+.fanned-card.fc-7 { transform: translateX(-50%) rotate(28deg); z-index: 7; }
+.fanned-card.fc-8 { transform: translateX(-50%) rotate(42deg); z-index: 8; }
+.fanned-card.fc-9 { transform: translateX(-50%) rotate(56deg); z-index: 9; }
+.fanned-card.fc-10 { transform: translateX(-50%) rotate(70deg); z-index: 10; }
+.fanned-card.fc-11 { transform: translateX(-50%) rotate(84deg); z-index: 11; }
+
+
+
+@media (max-width: 900px) {
+    .fanned-deck {
+        opacity: 0.2;
+        right: -90px;
+    }
+}
+
+/* Left-Side Fanned Project Cards Deck */
+.fanned-deck-left {
+    right: auto;
+    left: -30px;
+}
+
+.fanned-deck-left .fanned-card {
+    right: auto;
+    left: 0;
+    transform-origin: bottom left;
+}
+
+.fanned-deck-left .fanned-card.fc-1 { transform: translateY(-50%) rotate(48deg); z-index: 1; }
+.fanned-deck-left .fanned-card.fc-2 { transform: translateY(-50%) rotate(34deg); z-index: 2; }
+.fanned-deck-left .fanned-card.fc-3 { transform: translateY(-50%) rotate(20deg); z-index: 3; }
+.fanned-deck-left .fanned-card.fc-4 { transform: translateY(-50%) rotate(6deg); z-index: 4; }
+.fanned-deck-left .fanned-card.fc-5 { transform: translateY(-50%) rotate(-8deg); z-index: 5; }
+
+@media (max-width: 900px) {
+    .fanned-deck-left {
+        left: -90px;
+        right: auto;
+    }
+}

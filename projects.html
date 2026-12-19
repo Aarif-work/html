@@ -1327,7 +1327,7 @@
 
         <!-- Skills Section -->
         <section class="skills-section">
-            <div class="skill-box-grid" id="languagesGrid" style="cursor: grab;">
+            <div class="skill-box-grid" id="languagesGrid" style="cursor: grab; scroll-behavior: auto;">
                 <div class="skill-box-card">
                     <div class="skill-card-icon" style="border:none; background:transparent;"><img
                             src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
@@ -1382,11 +1382,7 @@
                             alt="PHP" style="width:34px;height:34px;object-fit:contain;"></div>
                     <h3>PHP</h3>
                 </div>
-            </div>
-
-            <!-- WEB & APP DEVELOPMENT (FRONTEND & BACKEND) -->
-            <h2>Web & App Development</h2>
-            <div class="skill-box-grid" id="webGrid">
+            
                 <div class="skill-box-card">
                     <div class="skill-card-icon" style="border:none; background:transparent;"><img
                             src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
@@ -1463,7 +1459,7 @@
         </section>
 
         <!-- Project Showcase Section - Newspaper Style -->
-        <section class="showcase-section">
+        <section class="showcase-section" id="projects-showcase">
             <div class="showcase-header">
                 <div style="display:flex; align-items:center; justify-content:center; gap:0.85rem; flex-wrap:wrap;">
                     <h2 style="margin-bottom:0;">Projects</h2>
@@ -2310,22 +2306,32 @@ Tech Stack: HTML5, CSS3, Vanilla JavaScript, Node.js, Turso Database, Vercel, Go
         <script src="https://static-bundles.visme.co/forms/vismeforms-embed.js"></script>
     </section>
     <script>
-        // Drag-to-scroll & horizontal wheel scroll for single-line Skills row
+        // Seamless infinite loop auto-scroll, drag-to-scroll & wheel scroll for Skills row
         (function () {
             const slider = document.getElementById('languagesGrid');
             if (!slider) return;
+
+            // Duplicate cards once for a seamless infinite loop
+            slider.innerHTML += slider.innerHTML;
+
             let isDown = false;
+            let isPaused = false;
             let startX = 0;
             let scrollLeft = 0;
 
+            slider.addEventListener('mouseenter', () => { isPaused = true; });
+            slider.addEventListener('mouseleave', () => { isPaused = false; });
+
             slider.addEventListener('mousedown', (e) => {
                 isDown = true;
+                isPaused = true;
                 slider.style.cursor = 'grabbing';
                 startX = e.pageX - slider.offsetLeft;
                 scrollLeft = slider.scrollLeft;
             });
             window.addEventListener('mouseup', () => {
                 isDown = false;
+                isPaused = false;
                 slider.style.cursor = 'grab';
             });
             slider.addEventListener('mousemove', (e) => {
@@ -2340,6 +2346,18 @@ Tech Stack: HTML5, CSS3, Vanilla JavaScript, Node.js, Turso Database, Vercel, Go
                     slider.scrollLeft += e.deltaY;
                 }
             }, { passive: false });
+
+            function autoScroll() {
+                if (!isPaused && !isDown) {
+                    const halfWidth = slider.scrollWidth / 2;
+                    slider.scrollLeft += 1;
+                    if (halfWidth > 0 && slider.scrollLeft >= halfWidth) {
+                        slider.scrollLeft -= halfWidth;
+                    }
+                }
+                requestAnimationFrame(autoScroll);
+            }
+            requestAnimationFrame(autoScroll);
         })();
     </script>
 </body>
