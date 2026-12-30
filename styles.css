@@ -3002,3 +3002,23 @@ section {
     border-color: rgba(212, 175, 55, 0.75) !important;
     animation: showreelPulse 2.2s infinite;
 }
+
+/* Disable Icon Jump/Bounce & Use Smooth Slide/Scale on Hover */
+.hero-cta svg,
+.hero-cta-resume svg,
+.hero-cta-showreel svg {
+    animation: none !important;
+    transition: transform 0.25s ease !important;
+}
+
+.hero-cta:hover svg {
+    transform: translateY(2px) !important;
+}
+
+.hero-cta-resume:hover svg {
+    transform: scale(1.12) !important;
+}
+
+.hero-cta-showreel:hover svg {
+    transform: translateX(4px) !important;
+}
