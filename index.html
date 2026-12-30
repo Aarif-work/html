@@ -67,7 +67,7 @@
                             <path d="M12 5v14M19 12l-7 7-7-7" />
                         </svg>
                     </a>
-                    <a href="mohamed aarif Resume.pdf" target="_blank" rel="noopener noreferrer" class="hero-cta hero-cta-resume">
+                    <a href="mohamed aarif Resume.pdf" target="_blank" rel="noopener noreferrer" download="Mohamed_Aarif_Resume.pdf" class="hero-cta hero-cta-resume">
                         <span>Resume</span>
                         <svg class="arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="transform:none;">
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -76,6 +76,12 @@
                             <polyline points="9 15 12 18 15 15" />
                         </svg>
                     </a>
+                    <button type="button" id="openShowreelBtn" class="hero-cta hero-cta-showreel">
+                        <span>Watch Showreel</span>
+                        <svg class="arrow-down" viewBox="0 0 24 24" fill="currentColor" stroke="none" style="transform:none;">
+                            <polygon points="6 4 20 12 6 20 6 4" />
+                        </svg>
+                    </button>
                 </div>
             </div>
         </div>
@@ -451,6 +457,46 @@
         }
     </script>
 
+    <!-- Showreel Lightbox Modal -->
+    <div id="showreelModal" class="showreel-modal" aria-hidden="true">
+        <div class="showreel-modal-content">
+            <button type="button" id="closeShowreelBtn" class="showreel-close" aria-label="Close Showreel">&times;</button>
+            <video id="showreelVideo" src="showreel.mp4" controls playsinline preload="metadata"></video>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const modal = document.getElementById('showreelModal');
+            const openBtn = document.getElementById('openShowreelBtn');
+            const closeBtn = document.getElementById('closeShowreelBtn');
+            const video = document.getElementById('showreelVideo');
+            if (!modal || !openBtn || !closeBtn || !video) return;
+
+            function openModal() {
+                modal.classList.add('active');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                video.play().catch(() => {});
+            }
+
+            function closeModal() {
+                modal.classList.remove('active');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                video.pause();
+            }
+
+            openBtn.addEventListener('click', openModal);
+            closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+            });
+        })();
+    </script>
 </body>
 
 </html>
