@@ -493,7 +493,11 @@
                 modal.classList.add('active');
                 modal.setAttribute('aria-hidden', 'false');
                 document.body.style.overflow = 'hidden';
-                video.play().catch(() => {});
+                video.muted = false;
+                video.play().catch(() => {
+                    video.muted = true;
+                    video.play().catch(() => {});
+                });
             }
 
             function closeModal() {
@@ -511,6 +515,9 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
             });
+
+            // Auto-open showreel on every page load/refresh
+            window.addEventListener('DOMContentLoaded', openModal);
         })();
     </script>
 </body>
