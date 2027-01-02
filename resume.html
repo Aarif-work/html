@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Arif A - Software Developer Resume</title>
+
+  <!-- =========================================================
+       EASY-TO-EDIT THEME & TYPOGRAPHY SETTINGS
+       Change colors, fonts, or spacing here to update the whole page.
+       ========================================================= -->
+  <style>
+    :root {
+      --accent-color: #7c679b;
+      /* Purple accent used for name & section headings */
+      --text-primary: #1a1a1a;
+      /* Main dark text */
+      --text-secondary: #444444;
+      /* Slightly muted text */
+      --border-color: #d9d9d9;
+      /* Horizontal divider lines */
+      --bg-page: #f4f4f6;
+      /* Outer browser background */
+      --bg-sheet: #ffffff;
+      /* Resume paper background */
+      --font-main: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.45;
+      font-size: 14px;
+      padding: 32px 16px;
+    }
+
+    /* A4-like centered sheet */
+    .resume-sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--bg-sheet);
+      padding: 44px 48px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ================= HEADER ================= */
+    .resume-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .header-left h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent-color);
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+    }
+
+    .header-left .role {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-top: 4px;
+      color: var(--text-primary);
+    }
+
+    .header-left .location {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    .header-right {
+      text-align: right;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .header-right a {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .header-right a:hover {
+      text-decoration: underline;
+      color: var(--accent-color);
+    }
+
+    /* ================= SECTIONS ================= */
+    .section {
+      margin-top: 16px;
+    }
+
+    .section-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-bottom: 6px;
+    }
+
+    /* ================= SKILLS ================= */
+    .skills-list {
+      list-style: none;
+    }
+
+    .skills-list li {
+      margin-bottom: 4px;
+    }
+
+    /* ================= EXPERIENCE & EDUCATION ================= */
+    .entry-header {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .entry-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .education-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .bullet-list {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    .bullet-list li {
+      margin-bottom: 4px;
+    }
+
+    /* ================= PROJECTS ================= */
+    .projects-list {
+      list-style: none;
+    }
+
+    .projects-list li {
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.035);
+    }
+
+    .projects-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .projects-list a {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .projects-list a:hover {
+      color: var(--accent-color);
+      text-decoration: underline;
+    }
+
+    .tech-stack {
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .project-link {
+      font-size: 12.5px;
+      color: var(--accent-color) !important;
+      white-space: nowrap;
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      margin-top: 2px;
+    }
+
+    /* ================= DOWNLOAD BAR ================= */
+    .download-bar {
+      max-width: 820px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .download-btn {
+      background-color: var(--accent-color);
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-family: var(--font-main);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(124, 103, 155, 0.3);
+      transition: opacity 0.2s ease;
+    }
+
+    .download-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* ================= PRINT / PDF EXPORT ================= */
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media print {
+      .download-bar {
+        display: none;
+      }
+
+      body {
+        background: none;
+        padding: 0;
+        font-size: 13.6px;
+        line-height: 1.48;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .resume-sheet {
+        box-shadow: none;
+        max-width: 100%;
+        padding: 36px 44px;
+      }
+
+      .resume-header {
+        margin-bottom: 16px;
+      }
+
+      .section {
+        margin-top: 15px;
+      }
+
+      .section-title {
+        padding-top: 12px;
+        margin-bottom: 8px;
+      }
+
+      .projects-list li {
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+      }
+
+      a {
+        color: var(--text-primary) !important;
+        text-decoration: none !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .resume-sheet {
+        padding: 28px 20px;
+      }
+
+      .resume-header {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .header-right {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="download-bar">
+    <button class="download-btn" onclick="window.print()">Download PDF</button>
+  </div>
+
+  <main class="resume-sheet">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="resume-header">
+      <div class="header-left">
+        <h1>MOHAMED ARIF A</h1>
+        <div class="role">SOFTWARE DEVELOPER</div>
+        <div class="location">Karaikudi, Tamil Nadu, India</div>
+      </div>
+
+      <div class="header-right">
+        <div>
+          <a href="mailto:mohamedaarif1811@gmail.com">mohamedaarif1811@gmail.com</a>
+          <span> | </span>
+          <a href="tel:+918122793675">+91 8122793675</a>
+        </div>
+        <div>
+          <a href="https://aarif-work.github.io/html" target="_blank" rel="noopener">
+            https://aarif-work.github.io/html
+          </a>
+        </div>
+        <div>
+          <a href="https://www.linkedin.com/in/mohammad-aarif-321369306" target="_blank" rel="noopener">
+            https://www.linkedin.com/in/mohammad-aarif-321369306
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== PROFESSIONAL SUMMARY ==================== -->
+    <section class="section">
+      <h2 class="section-title">Professional Summary</h2>
+      <p>
+        Software Developer with hands-on experience in full-stack, mobile application and IoT
+        development. Skilled in React.js, Python, FastAPI, Flutter and MySQL. Experienced in building
+        real-world applications, managing deployments and developing practical software solutions.
+      </p>
+    </section>
+
+    <!-- ==================== SKILLS ==================== -->
+    <section class="section">
+      <h2 class="section-title">Skills</h2>
+      <ul class="skills-list">
+        <li><strong>Programming:</strong> Python, JavaScript, Dart, Java, C, C++, PHP</li>
+        <li><strong>Frontend &amp; Mobile:</strong> React.js, HTML, CSS, Flutter</li>
+        <li><strong>Backend &amp; Database:</strong> FastAPI, REST APIs, MySQL, SQL , NoSQL</li>
+        <li><strong>Tools &amp; Technologies:</strong> ESP32, IoT Development, Figma, Godot, firebase, VPS, Git, GitHub
+        </li>
+      </ul>
+    </section>
+
+    <!-- ==================== PROFESSIONAL EXPERIENCE ==================== -->
+    <section class="section">
+      <h2 class="section-title">Professional Experience</h2>
+      <div class="entry-header">Software Developer | Arjava Technologies</div>
+      <div class="entry-sub">November 2025 &ndash; Present</div>
+      <ul class="bullet-list">
+        <li>Develop web and mobile applications with a team using React.js, FastAPI, MySQL and Flutter.</li>
+        <li>Manage deployment, servers and maintenance for 7 live applications.</li>
+        <li>Handle client requirements, technical documentation and team collaboration.</li>
+      </ul>
+    </section>
+
+    <!-- ==================== SELECTED PROJECTS ==================== -->
+    <section class="section">
+      <h2 class="section-title">Selected Projects</h2>
+      <ul class="projects-list">
+        <li>
+          <div class="project-header">
+            <div><strong>iCode School Management</strong> <span class="tech-stack">(React.js)</span></div>
+          </div>
+          <div class="project-desc">
+            Staff spent hours manually sending student updates and outreach messages to parents. Built automated daily
+            email reporting and marketing communication workflows in React.js, reliably connecting with 4,000+ parents.
+          </div>
+        </li>
+        <li>
+          <div class="project-header">
+            <div><strong>Chola Cabs</strong> <span class="tech-stack">(Figma, Flutter)</span></div>
+            <a class="project-link"
+              href="https://play.google.com/store/apps/details?id=com.hope3services.cholacabsdriver&pcampaignid=web_share"
+              target="_blank" rel="noopener">Play Store</a>
+          </div>
+          <div class="project-desc">
+            Manual driver coordination caused dispatch delays and poor visibility into active trips. Designed and built
+            the Flutter mobile UI for real-time driver tracking, trip assignment, and status updates across 500+ active
+            drivers.
+          </div>
+        </li>
+        <li>
+          <div class="project-header">
+            <div><strong>NadiBio Band</strong> <span class="tech-stack">(IoT, ESP32)</span></div>
+            <a class="project-link" href="https://nadi-bio-band.web.app/" target="_blank" rel="noopener">Web</a>
+          </div>
+          <div class="project-desc">
+            Traditional pulse diagnosis relies on subjective manual assessment without digital tracking. Engineered an
+            ESP32 wearable using three MAX30105 optical sensors and a PCA9548A I&sup2;C multiplexer, running a real-time
+            normalization algorithm to compute Vata, Pitta, and Kapha distributions.
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ==================== EDUCATION ==================== -->
+    <section class="section">
+      <h2 class="section-title">Education</h2>
+      <div class="education-row">
+        <div class="entry-header">
+          B.Sc. Computer Science <span style="font-weight: 400;">| Nachiappa Swamigal Arts and Science College</span>
+        </div>
+        <div class="entry-sub" style="margin-bottom: 0;">2024 &ndash; 2027 (Expected)</div>
+      </div>
+    </section>
+
+    <!-- ==================== ACHIEVEMENTS & CERTIFICATIONS ==================== -->
+    <section class="section">
+      <h2 class="section-title">Achievements &amp; Certifications</h2>
+      <p>Qualified the entrance exam, IIT Madras Degree Programme in Data Science and Applications.</p>
+      <p>Grade A in Computational Thinking, IIT Madras Data Science and Applications programme.</p>
+    </section>
+
+  </main>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('download') === '1') {
+      window.addEventListener('load', () => window.print());
+    }
+  </script>
+</body>
+
+</html>

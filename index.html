@@ -63,7 +63,7 @@
                 <li><a href="achievements.html">Achievements</a></li>
                 <li><a href="mentors.html">Mentors</a></li>
                 <li><a href="#contact">Reach Out</a></li>
-                <li><a href="mohamed aarif Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+                <li><a href="resume.html" target="_blank" rel="noopener noreferrer">Resume</a></li>
             </ul>
         </nav>
     </header>
@@ -83,7 +83,7 @@
                             <path d="M12 5v14M19 12l-7 7-7-7" />
                         </svg>
                     </a>
-                    <a href="mohamed aarif Resume.pdf" target="_blank" rel="noopener noreferrer" download="Mohamed_Aarif_Resume.pdf" class="hero-cta hero-cta-resume">
+                    <a href="resume.html?download=1" target="_blank" rel="noopener noreferrer" class="hero-cta hero-cta-resume">
                         <span>Resume</span>
                         <svg class="arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="transform:none;">
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -339,12 +339,70 @@
         </div>
     </section>
 
-    <section id="animation-footer">
+    <footer id="site-footer" class="site-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- Left Column: Brand & Buttons -->
+                <div class="footer-col">
+                    <div class="footer-logo">MOHAMED <span>ARIF A</span></div>
+                    <p class="footer-desc">Software Developer specializing in Full-Stack, Mobile &amp; IoT solutions.</p>
+                    <div class="footer-actions">
+                        <a href="resume.html" class="footer-btn footer-btn-primary">Resume</a>
+                        <a href="https://www.linkedin.com/in/mohammad-aarif-321369306" target="_blank" rel="noopener" class="footer-btn">LinkedIn</a>
+                    </div>
+                </div>
 
-        <div class="visme_d" data-title="Business Contact Form" data-url="q74mrrqw-business-contact-form"
-            data-domain="forms" data-min-height="400px" data-form-id="157754"></div>
-        <script src="https://static-bundles.visme.co/forms/vismeforms-embed.js"></script>
-    </section>
+                <!-- Middle Column: Navigation -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="resume.html">Resume</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Right Column: Contact -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Contact</h4>
+                    <ul class="footer-contact">
+                        <li>Karaikudi, Tamil Nadu, India</li>
+                        <li><a href="mailto:mohamedaarif1811@gmail.com">mohamedaarif1811@gmail.com</a></li>
+                        <li><a href="tel:+918122793675">+91 8122793675</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Giant Stretched Mouse-Reactive Watermark Name -->
+            <div class="footer-watermark" id="footerBrand" aria-hidden="true">MOHAMED ARIF A</div>
+
+            <!-- Bottom Bar -->
+            <div class="footer-bottom" style="justify-content: flex-end;">
+                <a href="#hero" class="footer-top-link">Back to Top &uarr;</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mouse-reactive subtle shift & highlight on footer watermark
+        const siteFooter = document.getElementById('site-footer');
+        const footerBrand = document.getElementById('footerBrand');
+        if (siteFooter && footerBrand) {
+            siteFooter.addEventListener('mousemove', (e) => {
+                const rect = siteFooter.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const centerX = rect.width / 2;
+                const moveX = ((x - centerX) / centerX) * 6;
+                footerBrand.style.transform = `translateX(${moveX}px)`;
+                footerBrand.style.color = 'rgba(212, 175, 55, 0.16)';
+            });
+            siteFooter.addEventListener('mouseleave', () => {
+                footerBrand.style.transform = 'translateX(0)';
+                footerBrand.style.color = 'rgba(255, 255, 255, 0.04)';
+            });
+        }
+    </script>
 
     <script>
         // Page Loader Hider
@@ -516,8 +574,16 @@
                 if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
             });
 
-            // Auto-open showreel on every page load/refresh
-            window.addEventListener('DOMContentLoaded', openModal);
+            // Auto-open showreel only on first visit or page refresh (not when returning from another page)
+            window.addEventListener('DOMContentLoaded', () => {
+                const navEntry = performance.getEntriesByType('navigation')[0];
+                const isReload = navEntry && navEntry.type === 'reload';
+                const firstVisit = !sessionStorage.getItem('showreel_seen');
+                if (isReload || firstVisit) {
+                    sessionStorage.setItem('showreel_seen', '1');
+                    openModal();
+                }
+            });
         })();
     </script>
 </body>
